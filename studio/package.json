@@ -1,0 +1,37 @@
+{
+  "name": "cardnews-studio",
+  "productName": "카드뉴스 스튜디오",
+  "private": true,
+  "version": "1.0.0",
+  "description": "인스타그램 인기 카드뉴스를 모아보고 분석하고 AI로 만드는 데스크톱 앱",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.cardnews.studio",
+    "productName": "카드뉴스 스튜디오",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!.env",
+      "!.env.*",
+      "!**/*.md",
+      "!dist/**"
+    ],
+    "win": {
+      "target": "portable",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "CardNewsStudio-${version}-portable.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  }
+}

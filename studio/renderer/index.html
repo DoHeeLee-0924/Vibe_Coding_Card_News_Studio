@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>카드뉴스 스튜디오</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <span class="sidebar-brand-mark">CN</span>
+          <span class="sidebar-brand-name">카드뉴스 스튜디오</span>
+        </div>
+        <nav class="sidebar-nav">
+          <button class="sidebar-nav-item active" data-view="explore">
+            <span class="sidebar-nav-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" />
+                <path
+                  d="M15.5 8.5L13.2 13.2L8.5 15.5L10.8 10.8L15.5 8.5Z"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span class="sidebar-nav-text">
+              <span class="sidebar-nav-label">탐색</span>
+              <span class="sidebar-nav-desc">인기 카드뉴스 모음</span>
+            </span>
+          </button>
+          <button class="sidebar-nav-item" data-view="analyze">
+            <span class="sidebar-nav-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M4 20V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M12 20V4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M20 20V14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="sidebar-nav-text">
+              <span class="sidebar-nav-label">분석</span>
+              <span class="sidebar-nav-desc">수집한 콘텐츠 분석</span>
+            </span>
+          </button>
+          <button class="sidebar-nav-item" data-view="create">
+            <span class="sidebar-nav-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M15.5 4.5L19.5 8.5L8.5 19.5H4.5V15.5L15.5 4.5Z"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span class="sidebar-nav-text">
+              <span class="sidebar-nav-label">창작</span>
+              <span class="sidebar-nav-desc">카드뉴스 제작</span>
+            </span>
+          </button>
+          <button class="sidebar-nav-item" data-view="library">
+            <span class="sidebar-nav-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <rect x="4" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+                <rect x="13" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+                <rect x="4" y="13" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+                <rect x="13" y="13" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+            </span>
+            <span class="sidebar-nav-text">
+              <span class="sidebar-nav-label">내 카드뉴스</span>
+              <span class="sidebar-nav-desc">저장한 카드뉴스 모음</span>
+            </span>
+          </button>
+        </nav>
+      </aside>
+
+      <main class="app-content">
+        <section id="view-explore" class="view active">
+          <header class="page-header">
+            <h1>탐색</h1>
+            <p>인스타그램 인기 카드뉴스를 모아 이미지로 저장해요.</p>
+          </header>
+
+          <div class="explore-topbar">
+            <input
+              id="urlInput"
+              type="text"
+              class="input-field"
+              placeholder="키워드 또는 #해시태그 검색 · 계정은 @아이디 · 게시물 URL은 다운로드"
+            />
+            <button id="startBtn" class="btn-primary">검색</button>
+            <button id="downloadBtn" class="btn-secondary">다운로드</button>
+            <button id="loginBtn" class="btn-secondary">인스타그램 로그인</button>
+          </div>
+
+          <div class="results-toolbar" id="resultsToolbar" hidden>
+            <span class="results-toolbar-label">정렬</span>
+            <div class="sort-toggle">
+              <button id="sortRecentBtn" type="button" class="sort-btn active">최신순</button>
+              <button id="sortLikesBtn" type="button" class="sort-btn">인기순(좋아요)</button>
+            </div>
+          </div>
+
+          <div class="explore-main">
+            <section id="resultsPanel" class="results-panel">
+              <div class="results-empty">
+                <div class="results-empty-icon" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+                  </svg>
+                </div>
+                <p>해시태그나 계정을 검색하면 인기 게시물이 여기에 표시됩니다.</p>
+              </div>
+            </section>
+
+            <aside class="side-panel">
+              <div class="side-card">
+                <h3>저장 방식</h3>
+                <div class="format-options">
+                  <label class="format-option">
+                    <input type="radio" name="format" value="jpg" checked />
+                    JPG
+                  </label>
+                  <label class="format-option">
+                    <input type="radio" name="format" value="pdf" />
+                    PDF
+                  </label>
+                </div>
+              </div>
+
+              <div class="side-card log-card">
+                <h3>진행 로그</h3>
+                <div id="logPanel" class="log-panel">
+                  <p class="log-empty">아직 기록이 없습니다.</p>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="view-analyze" class="view">
+          <header class="page-header">
+            <h1>카드뉴스 분석기</h1>
+            <p>카드뉴스를 넘겨보면서 분석 결과를 확인해요.</p>
+          </header>
+
+          <div class="analyzer-layout">
+            <div class="analyzer-preview">
+              <div class="analyzer-import-bar">
+                <button id="importArchiveBtn" class="btn-secondary">보관함에서 고르기</button>
+                <button id="importLinkToggleBtn" class="btn-secondary">링크 붙여넣기</button>
+                <button id="importUploadBtn" class="btn-secondary">이미지 업로드</button>
+              </div>
+              <div id="importLinkRow" class="analyzer-import-link hidden">
+                <input
+                  id="importLinkInput"
+                  type="text"
+                  class="input-field"
+                  placeholder="게시물 링크를 붙여넣으세요"
+                />
+                <button id="importLinkConfirmBtn" class="btn-primary">가져오기</button>
+              </div>
+
+              <div class="analyzer-viewer">
+                <button id="analyzerPrev" class="post-modal-nav prev" aria-label="이전">‹</button>
+                <div class="analyzer-image-wrap">
+                  <img id="analyzerImage" alt="" />
+                </div>
+                <button id="analyzerNext" class="post-modal-nav next" aria-label="다음">›</button>
+              </div>
+              <div id="analyzerDots" class="post-modal-dots"></div>
+            </div>
+
+            <div class="analyzer-results">
+              <div id="analyzerResults" class="analyzer-results-body">
+                <div class="analyzer-results-empty">
+                  <p>아직 분석 결과가 없습니다.</p>
+                </div>
+              </div>
+              <button id="analyzeBtn" class="btn-primary analyzer-analyze-btn">분석하기</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-create" class="view">
+          <header class="page-header">
+            <h1>창작</h1>
+            <p>주제를 입력하고 생성하면, 여러 시안 중 마음에 드는 카드뉴스를 골라 바로 수정할 수 있어요.</p>
+          </header>
+
+          <div class="create-input-block">
+            <div class="explore-topbar">
+              <input
+                id="createTopicInput"
+                type="text"
+                class="input-field"
+                placeholder="한 줄로 무엇을 만들지 적어주세요 (예: 자취 요리 꿀팁 5가지)"
+              />
+              <button id="createGenerateBtn" class="btn-primary">생성</button>
+            </div>
+            <textarea
+              id="createContentInput"
+              class="input-field create-content-input"
+              rows="3"
+              placeholder="더 긴 내용이 있다면 여기에 붙여넣으세요 (선택) — 페이지 수에 맞게 자동으로 나눠드려요."
+            ></textarea>
+          </div>
+
+          <div class="explore-main create-main">
+            <section class="results-panel create-gallery-panel">
+              <div class="create-gallery-toolbar">
+                <span id="createSelectionHint" class="create-selection-hint">마음에 드는 시안을 클릭해 선택하세요.</span>
+                <div class="create-gallery-actions">
+                  <button id="createExportZipBtn" class="btn-secondary" disabled>ZIP 내보내기</button>
+                  <button id="createExportPdfBtn" class="btn-secondary" disabled>PDF 내보내기</button>
+                  <button id="createEditSelectedBtn" class="btn-primary" disabled>이걸로 편집</button>
+                </div>
+              </div>
+              <p id="createExportStatus" class="create-export-status hidden"></p>
+              <div id="createGallery" class="create-gallery">
+                <div class="results-empty">
+                  <div class="results-empty-icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M12 3L14.5 9.5L21 12L14.5 14.5L12 21L9.5 14.5L3 12L9.5 9.5L12 3Z"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </div>
+                  <p>주제를 입력하고 생성 버튼을 누르면 시안이 여기에 표시됩니다.</p>
+                </div>
+              </div>
+            </section>
+
+            <aside class="create-defaults-col">
+              <div class="side-card create-defaults-card">
+                <h3>카드뉴스 기본값</h3>
+                <div class="create-field">
+                  <label for="defaultHook">후킹</label>
+                  <textarea id="defaultHook" class="input-field" rows="2" placeholder="첫 장에서 시선을 끄는 방식"></textarea>
+                </div>
+                <div class="create-field">
+                  <label for="defaultComposition">구성</label>
+                  <textarea id="defaultComposition" class="input-field" rows="2" placeholder="정보 전달 순서와 레이아웃"></textarea>
+                </div>
+                <div class="create-field">
+                  <label for="defaultTone">말투</label>
+                  <textarea id="defaultTone" class="input-field" rows="2" placeholder="문체와 어조"></textarea>
+                </div>
+                <div class="create-field">
+                  <label for="defaultColor">색</label>
+                  <textarea id="defaultColor" class="input-field" rows="2" placeholder="색감과 톤"></textarea>
+                </div>
+              </div>
+            </aside>
+
+            <aside class="side-panel">
+              <div class="side-card">
+                <h3>Replicate API 키</h3>
+                <p id="apiKeyStatus" class="api-key-status">확인 중...</p>
+                <div class="create-field">
+                  <input
+                    id="apiKeyInput"
+                    type="password"
+                    class="input-field"
+                    placeholder="r8_... 키를 붙여넣으세요"
+                    autocomplete="off"
+                  />
+                </div>
+                <button id="apiKeySaveBtn" type="button" class="btn-secondary api-key-save-btn">키 저장</button>
+              </div>
+
+              <div class="side-card">
+                <h3>생성 설정</h3>
+                <div class="create-field">
+                  <label for="createPageCount">페이지 수</label>
+                  <input id="createPageCount" type="number" class="input-field" min="2" max="10" value="4" />
+                </div>
+                <div class="create-field">
+                  <label>분위기</label>
+                  <div id="createMoodOptions" class="mood-options">
+                    <button type="button" class="mood-option active" data-mood="info">정보형</button>
+                    <button type="button" class="mood-option" data-mood="emotional">감성</button>
+                    <button type="button" class="mood-option" data-mood="playful">발랄</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="side-card">
+                <h3>저장된 전략</h3>
+                <div id="strategyList" class="strategy-list">
+                  <p class="analyzer-results-empty">저장된 전략이 없습니다. 분석 탭에서 먼저 저장해주세요.</p>
+                </div>
+              </div>
+
+            </aside>
+          </div>
+        </section>
+
+        <section id="view-library" class="view">
+          <header class="page-header">
+            <h1>내 카드뉴스</h1>
+            <p>저장한 카드뉴스를 모아 보고, 클릭하면 창작 탭과 똑같이 다시 편집할 수 있어요.</p>
+          </header>
+          <div id="libraryGrid" class="library-grid">
+            <div class="results-empty">
+              <p>아직 저장한 카드뉴스가 없습니다. 창작 탭에서 만든 뒤 "내 카드뉴스에 저장"을 눌러보세요.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="archiveModal" class="post-modal hidden">
+      <div id="archiveModalBackdrop" class="post-modal-backdrop"></div>
+      <div class="archive-modal-card">
+        <button id="archiveModalClose" class="post-modal-close" aria-label="닫기">×</button>
+        <h3 class="archive-modal-title">보관함</h3>
+        <div id="archiveModalList" class="archive-modal-list"></div>
+      </div>
+    </div>
+
+    <div id="draftModal" class="post-modal hidden">
+      <div id="draftModalBackdrop" class="post-modal-backdrop"></div>
+      <div class="draft-modal-card">
+        <button id="draftModalClose" class="post-modal-close" aria-label="닫기">×</button>
+
+        <div class="draft-modal-body">
+          <div class="draft-modal-viewer">
+            <button id="draftModalPrev" class="post-modal-nav prev" aria-label="이전">‹</button>
+            <div class="draft-modal-frame-wrap">
+              <iframe id="draftModalFrame" class="draft-modal-frame" sandbox="allow-scripts"></iframe>
+            </div>
+            <button id="draftModalNext" class="post-modal-nav next" aria-label="다음">›</button>
+          </div>
+          <div id="draftModalDots" class="post-modal-dots"></div>
+
+          <div class="draft-modal-actions">
+            <button id="draftEditToggleBtn" class="btn-primary">이 페이지 수정하기</button>
+            <button id="draftSaveBtn" class="btn-secondary">내 카드뉴스에 저장</button>
+            <button id="draftExportZipBtn" class="btn-secondary">ZIP 내보내기</button>
+            <button id="draftExportPdfBtn" class="btn-secondary">PDF 내보내기</button>
+            <span id="draftActionStatus" class="draft-action-status"></span>
+          </div>
+
+          <div id="draftEditor" class="draft-modal-editor">
+            <div class="draft-tool-section">
+              <div class="draft-tool-label">문구 직접 수정</div>
+              <label class="draft-field-label" for="draftEyebrowInput">상단 라벨</label>
+              <input id="draftEyebrowInput" type="text" class="input-field" placeholder="상단 라벨 (예: TIP 02)" />
+              <label class="draft-field-label" for="draftHeadlineInput">제목</label>
+              <textarea id="draftHeadlineInput" class="input-field" rows="2" placeholder="큰 제목"></textarea>
+              <label class="draft-field-label" for="draftBodyInput">본문</label>
+              <textarea id="draftBodyInput" class="input-field" rows="3" placeholder="본문 문구"></textarea>
+            </div>
+
+            <div class="draft-tool-section">
+              <div class="draft-tool-label">문구 위치</div>
+              <div class="draft-pos-row">
+                <span class="draft-pos-caption">세로</span>
+                <div class="draft-pos-btns" id="draftLayoutBtns">
+                  <button type="button" class="pos-btn" data-layout="start">상</button>
+                  <button type="button" class="pos-btn" data-layout="center">중</button>
+                  <button type="button" class="pos-btn" data-layout="end">하</button>
+                </div>
+              </div>
+              <div class="draft-pos-row">
+                <span class="draft-pos-caption">정렬</span>
+                <div class="draft-pos-btns" id="draftAlignBtns">
+                  <button type="button" class="pos-btn" data-align="left">좌</button>
+                  <button type="button" class="pos-btn" data-align="center">중</button>
+                  <button type="button" class="pos-btn" data-align="right">우</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="draft-tool-section">
+              <div class="draft-tool-label">이 장만 다시 만들기</div>
+              <p class="draft-tool-hint">지금 보고 있는 페이지만 문구·레이아웃·배경까지 새로 생성합니다. 다른 페이지는 그대로 유지돼요.</p>
+              <button id="draftRegeneratePageBtn" class="btn-primary draft-regenerate-page-btn">이 장 다시 만들기</button>
+            </div>
+
+            <div class="draft-tool-section">
+              <div class="draft-tool-label">색 팔레트</div>
+              <div id="draftPaletteRow" class="draft-palette-row"></div>
+            </div>
+
+            <div class="draft-tool-section">
+              <div class="draft-tool-label">글꼴</div>
+              <input id="draftFontSearch" type="text" class="input-field" placeholder="글꼴 검색 (예: Noto, Gowun, Roboto)" />
+              <div id="draftFontList" class="draft-font-list"></div>
+            </div>
+
+            <div class="draft-tool-section">
+              <div class="draft-tool-label">배경 이미지 (AI로 새로 생성)</div>
+              <textarea id="draftBgPromptInput" class="input-field draft-bg-prompt" rows="2" placeholder="배경 이미지 프롬프트 (영문 권장)"></textarea>
+              <button id="draftRegenerateBgBtn" class="btn-secondary">AI로 배경 이미지 생성</button>
+            </div>
+
+            <p id="draftToolStatus" class="draft-tool-status hidden"></p>
+
+            <div class="draft-tool-section">
+              <div class="draft-tool-label">AI에게 수정 요청하기</div>
+              <textarea
+                id="draftEditInstruction"
+                class="input-field draft-edit-instruction"
+                rows="3"
+                placeholder="예: 제목을 더 크게 하고 왼쪽 정렬해줘 / 배경을 더 어둡게 해줘 / 강조 색을 초록 계열로 바꿔줘"
+              ></textarea>
+              <button id="draftEditApplyBtn" class="btn-primary draft-editor-apply">AI로 수정 적용</button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="postModal" class="post-modal hidden">
+      <div id="postModalBackdrop" class="post-modal-backdrop"></div>
+      <div class="post-modal-card">
+        <button id="postModalClose" class="post-modal-close" aria-label="닫기">×</button>
+
+        <div class="post-modal-viewer">
+          <button id="postModalPrev" class="post-modal-nav prev" aria-label="이전">‹</button>
+          <div class="post-modal-image-wrap">
+            <img id="postModalImage" alt="" />
+          </div>
+          <button id="postModalNext" class="post-modal-nav next" aria-label="다음">›</button>
+        </div>
+
+        <div class="post-modal-footer">
+          <div class="post-modal-meta">
+            <span id="postModalUsername" class="post-modal-username"></span>
+            <span id="postModalLikes" class="post-modal-likes"></span>
+          </div>
+          <div id="postModalDots" class="post-modal-dots"></div>
+          <div id="postModalProgress" class="post-modal-progress hidden">
+            <div class="post-modal-progress-track">
+              <div id="postModalProgressBar" class="post-modal-progress-bar"></div>
+            </div>
+            <span id="postModalProgressLabel" class="post-modal-progress-label"></span>
+          </div>
+          <button id="postModalDownload" class="btn-primary post-modal-download">다운로드</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
